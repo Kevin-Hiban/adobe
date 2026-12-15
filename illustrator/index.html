@@ -2178,7 +2178,7 @@ function swatchHTML(list=SWATCHES){return list.map(c=>`<button class="sw ${c==='
    ========================================================= */
 const ABORT={abort:true};
 /* 示範聲音：語音旁白（瀏覽器內建）＋操作音效（Web Audio） */
-const SND={on:localStorage.getItem('ai-tutorial-sound')!=='0',ctx:null,nb:null,speaking:false,u:null,
+const SND={on:localStorage.getItem('ai-tutorial-sound')!=='0',ctx:null,nb:null,speaking:false,u:null,a:null,n:0,text:'',pz:false,
   ac(){if(!this.ctx){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;this.ctx=new A();}if(this.ctx.state==='suspended')this.ctx.resume();return this.ctx;},
   noise(dur,vol,freq,q=1){if(!this.on)return;const a=this.ac();if(!a)return;
     if(!this.nb){this.nb=a.createBuffer(1,a.sampleRate*.2,a.sampleRate);const d=this.nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;}
@@ -2194,19 +2194,29 @@ const SND={on:localStorage.getItem('ai-tutorial-sound')!=='0',ctx:null,nb:null,s
     for(const [r,l] of M)if(r.test(n))return l;return n.replace(/^Microsoft\s*/,'').replace(/\s*-.*$/,'').slice(0,14);},
   voice(){const L=this.list(),want=localStorage.getItem('ai-tutorial-voice');return L.find(v=>v.name===want)||L[0]||null;},
   fill(){const L=this.list(),cur=this.voice();document.querySelectorAll('.vb-voice').forEach(s=>{
-    s.innerHTML=L.length?L.map(v=>`<option value="${v.name.replace(/"/g,'&quot;')}"${cur&&v.name===cur.name?' selected':''}>${this.label(v)}</option>`).join(''):'<option>預設聲音</option>';s.style.display=L.length>1?'':'none';});},
+    s.innerHTML=L.length?L.map(v=>`<option value="${v.name.replace(/"/g,'&quot;')}"${cur&&v.name===cur.name?' selected':''}>${this.label(v)}</option>`).join(''):'<option>預設聲音</option>';s.style.display=L.length>1&&!this.rec()?'':'none';});},
   pick(name){localStorage.setItem('ai-tutorial-voice',name);this.fill();if(!this.on)this.set(true);this.speak('嗨，我是旁白，我們一起來學 Illustrator 吧！');},
-  speak(t,rate=1){if(!this.on||!window.speechSynthesis||!t)return;speechSynthesis.cancel();this.text=t;this.rate=rate;this.held=null;
+  /* 手機（或瀏覽器沒有台灣語音）：播放預先錄好的旁白 voice/*.mp3，不靠手機的語音功能。檔名＝字幕文字的雜湊值；改了字幕就要重錄，沒有檔案時會改用瀏覽器語音 */
+  rec(){return matchMedia('(pointer:coarse)').matches||!window.speechSynthesis||!this.list().length;},
+  file(t){let h=2166136261;for(let i=0;i<t.length;i++)h=Math.imul(h^t.charCodeAt(i),16777619);return 'voice/'+(h>>>0).toString(16).padStart(8,'0')+'.mp3';},
+  warm(L){if(this.on&&this.rec()&&location.protocol!=='file:')L.forEach(t=>fetch(this.file(t)).catch(()=>{}));},
+  play(t,rate){const a=this.a||(this.a=new Audio()),id=++this.n;this.held=null;this.speaking=true;this.t0=performance.now();this.max=9000;
+    a.onplaying=()=>{if(this.n===id){this.t0=performance.now();this.max=((a.duration||20)-a.currentTime)*1000/rate+1500;}};
+    a.onended=()=>{if(this.n===id)this.speaking=false;};a.onerror=()=>{if(this.n===id)this.synth(t,rate);};
+    a.src=this.file(t);a.defaultPlaybackRate=a.playbackRate=rate;const p=a.play();if(p)p.catch(e=>{if(this.n===id&&e.name==='NotAllowedError')this.speaking=false;});},
+  speak(t,rate=1){this.text=t;this.rate=rate;if(!this.on||!t)return;if(this.rec())this.play(t,rate);else this.synth(t,rate);},
+  synth(t,rate){if(!window.speechSynthesis){this.speaking=false;return;}if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();this.held=null;
     const s=t.replace(/[✓▶◀]/g,'').replace(/\s*›\s*/g,'，').replace(/→/g,'，再').replace(/＋/g,'加').replace(/[「」『』]/g,'').replace(/（([^）]*)）/g,'，$1，');
     const u=new SpeechSynthesisUtterance(s),v=this.voice();u.lang=v?v.lang:'zh-TW';if(v)u.voice=v;u.rate=Math.max(.8,Math.min(1.9,rate*1.08));u.pitch=1;
     this.u=u;this.speaking=true;this.t0=performance.now();this.max=2500+s.length*320/u.rate;
     u.onend=u.onerror=()=>{if(this.u===u)this.speaking=false;};speechSynthesis.speak(u);},
   busy(){if(!this.speaking)return false;if(!this.held&&performance.now()-this.t0>this.max)this.speaking=false;return this.speaking;},
-  pause(p){if(!window.speechSynthesis)return;
+  pause(p){this.pz=p;if(this.a&&this.a.src&&this.rec()){if(p){this.held=this.speaking?[this.text,this.rate]:null;this.a.pause();}else{const h=this.held;this.held=null;if(h){this.t0=performance.now();this.a.play().catch(()=>this.speak(h[0],h[1]));}}return;}
+    if(!window.speechSynthesis)return;
     if(p){this.held=this.speaking?[this.text,this.rate]:null;speechSynthesis.cancel();this.speaking=!!this.held;this.u=null;this.pt=performance.now();}
     else{const h=this.held;this.held=null;if(h)this.speak(h[0],h[1]);}},
-  stop(){if(window.speechSynthesis)speechSynthesis.cancel();this.speaking=false;this.u=null;this.held=null;},
-  set(on){this.on=on;localStorage.setItem('ai-tutorial-sound',on?'1':'0');if(!on)this.stop();else this.ac();
+  stop(){this.n++;this.pz=false;if(this.a)this.a.pause();if(window.speechSynthesis)speechSynthesis.cancel();this.speaking=false;this.u=null;this.held=null;},
+  set(on){this.on=on;localStorage.setItem('ai-tutorial-sound',on?'1':'0');if(!on){const t=this.text;this.stop();this.text=t;}else{this.ac();if(this.rec()&&this.text&&!this.pz&&document.querySelector('.work.show.is-video'))this.speak(this.text,this.rate);}
     document.querySelectorAll('.vb-snd').forEach(b=>{b.textContent=on?'🔊':'🔇';b.title=on?'聲音：開（旁白＋音效）':'聲音：關';});}};
 if(window.speechSynthesis){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>SND.fill();}
 function makeDriver(L,c){
@@ -5486,7 +5496,7 @@ function setupLesson(sec){
   function setChap(i){segs.forEach((s,j)=>{s.classList.toggle('done',j<i);s.classList.toggle('cur',j===i);});chips.forEach((s,j)=>{s.classList.toggle('done',j<i);s.classList.toggle('cur',j===i);});cnt.textContent=`${Math.min(i+1,chs.length)} / ${chs.length}`;}
   async function play(from=0){
     stop();const c=ctl={paused:false,aborted:false,speed:speed,ended:false,ff:false};
-    app.closeMenu&&app.closeMenu();L.reset();app.cp={x:root.clientWidth*.5,y:260};if(SND.on)SND.ac();
+    app.closeMenu&&app.closeMenu();L.reset();app.cp={x:root.clientWidth*.5,y:260};if(SND.on)SND.ac();SND.warm(chs.map(x=>x.cap));
     const d=makeDriver(L,c);vend.classList.remove('show');setIcon();
     for(let i=0;i<chs.length;i++){
       if(c.aborted)return;
