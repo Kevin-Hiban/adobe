@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photoshop 練習題</title>
+<style>
+:root{--bg:#f1f4f8;--paper:#fff;--ink:#16202c;--muted:#57636f;--line:#d9e0e8;--accent:#1473e6;--accent-ink:#0b5cad;--accent-soft:#e6f1ff;--warn:#b42318;--warn-soft:#fdecea}
+*{box-sizing:border-box}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.35;margin:0;text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+img,video{max-width:100%;height:auto;display:block}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top>div{max-width:1320px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}
+.top h1{font-size:20px;font-weight:900}
+.back{flex:none;padding:6px 14px;border:1px solid var(--line);border-radius:99px;background:var(--paper);color:var(--accent-ink);font-size:15px;font-weight:700;line-height:1.5;text-decoration:none;white-space:nowrap}
+.back:hover{background:var(--accent-soft)}
+.wrap{max-width:1320px;margin:0 auto;padding:24px 24px 80px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:36px}
+.side{position:sticky;top:82px;align-self:start;max-height:calc(100vh - 100px);overflow-y:auto;scrollbar-width:thin}
+.side a{display:flex;gap:10px;align-items:center;padding:6px 8px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:15px;line-height:1.4}
+.side a:hover{background:#e3e9f0}
+.side a.cur{background:var(--accent-soft);color:var(--accent-ink);font-weight:700}
+.side i{flex:none;width:28px;font-style:normal;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.side a.cur i{color:inherit}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px 28px}
+h2{font-size:25px;font-weight:900;display:flex;gap:12px;align-items:center}
+.no{flex:none;min-width:40px;height:40px;padding:0 8px;border-radius:9px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:20px;font-variant-numeric:tabular-nums}
+.q{margin-top:14px}
+p,li{text-wrap:pretty}
+h3{font-size:20px;font-weight:900;margin:34px 0 14px}
+.pic{display:block;padding:0;border:1px solid var(--line);background:#fff;border-radius:8px;overflow:hidden;cursor:zoom-in;max-width:100%}
+.pic img{margin:auto}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--muted);margin-top:4px}
+.vid video{width:100%;max-height:calc(100vh - 110px);background:#222;border-radius:10px}
+.steps{list-style:none;margin:0;padding:0}
+.steps>li{padding:20px 0 24px;border-top:1px solid var(--line)}
+.st{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.st p{flex:1;font-size:18px}
+.sn{flex:none;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700;font-size:16px;font-variant-numeric:tabular-nums}
+.seek{flex:none;border:1px solid var(--line);background:var(--paper);border-radius:7px;padding:3px 12px;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.seek:hover{border-color:var(--accent);color:var(--accent-ink)}
+.warn{margin:0 0 12px 44px;background:var(--warn-soft);border-left:4px solid var(--warn);border-radius:6px;padding:8px 14px;color:var(--warn);font-weight:700}
+.sh.z{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+.sh:not(.z) .pic{max-width:760px}
+.tip ul{margin:0;padding-left:1.3em}
+.tip li+li{margin-top:4px}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
+.pn a{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:10px 16px;text-decoration:none;color:var(--ink);font-weight:700;line-height:1.5}
+.pn a:hover{border-color:var(--accent)}
+.pn small{display:block;color:var(--muted);font-weight:400;font-size:14px}
+.nx{text-align:right}
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh}
+dialog::backdrop{background:rgba(20,18,15,.86)}
+dialog img{max-width:96vw;max-height:94vh;width:auto;border-radius:6px;cursor:zoom-out;background:#fff}
+dialog button{position:absolute;right:8px;top:8px;border:0;border-radius:7px;background:#1d1b18;color:#fff;padding:4px 14px}
+@media(max-width:1000px){
+ .wrap{grid-template-columns:minmax(0,1fr);gap:18px;padding:16px 16px 60px}
+ .side{position:static;max-height:none}
+ .side nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
+ .side a{justify-content:center;border:1px solid var(--line);background:var(--paper);min-height:44px;padding:0}
+ .side a.cur{border-color:var(--accent)}
+ .side a span{display:none}.side i{width:auto}
+}
+@media(max-width:640px){
+ body{font-size:16px}
+ .top>div{padding:10px 16px}.top h1{font-size:17px}.back{font-size:14px;padding:6px 10px}
+ .card{padding:18px}h2{font-size:21px}
+ .sh.z{grid-template-columns:minmax(0,1fr)}
+ .st{flex-wrap:wrap}.st p{flex:1 1 calc(100% - 50px);font-size:17px}.seek{margin-left:44px;min-height:40px}
+ .warn{margin-left:0}
+}
+@media print{.top,.side,.vid,.seek,.pn{display:none!important}.wrap{display:block}.pq{break-after:page}}
+</style>
+</head>
+<body>
+<header class="top"><div><a class="back" href="../index.html">← 教學網站</a><h1>Photoshop 練習題</h1></div></header>
+<div class="wrap">
+<aside class="side"><nav aria-label="練習題"><a href="#p1" title="替換圖片：把自己的設計放到杯子上"><i>1</i><span>替換圖片：把自己的設計放到杯子上</span></a><a href="#p2" title="線條露出人物前：文字穿過人物"><i>2</i><span>線條露出人物前：文字穿過人物</span></a></nav></aside>
+<main>
+<article class="pq" id="p1" hidden><header class="card"><h2><span class="no">1</span>替換圖片：把自己的設計放到杯子上</h2><p class="q">用現成的樣機檔（PSD），把杯子上的圖案換成自己在 Illustrator 做好的設計，再轉存成圖片。</p></header><section><h3>操作步驟</h3><ol class="steps"><li><div class="st"><span class="sn">1</span><p>打開樣機檔，在圖層面板找到放設計的<b>智慧型物件</b>圖層（名稱通常會寫 Double click to edit）。</p><button type="button" class="seek" data-v="v01" data-t="0.00" aria-label="從 0:00 播放影片">▶ 影片 0:00</button></div><div class="sh z"><figure><button type="button" class="pic" aria-label="放大：第 1 題 步驟 1（放大）"><img src="img/01-1z.webp" width="960" height="540" loading="lazy" alt="第 1 題 步驟 1（放大）"></button><figcaption>放大</figcaption></figure><figure><button type="button" class="pic" aria-label="放大：第 1 題 步驟 1（全畫面）"><img src="img/01-1.webp" width="1440" height="772" loading="lazy" alt="第 1 題 步驟 1（全畫面）"></button><figcaption>在畫面上的位置</figcaption></figure></div></li><li><div class="st"><span class="sn">2</span><p>在這個圖層的<b>縮圖上點兩下</b>。</p><button type="button" class="seek" data-v="v01" data-t="9.74" aria-label="從 0:09 播放影片">▶ 影片 0:09</button></div><p class="warn">要點「縮圖」。點到名稱會變成改圖層名字。</p><div class="sh z"><figure><button type="button" class="pic" aria-label="放大：第 1 題 步驟 2（放大）"><img src="img/01-2z.webp" width="960" height="540" loading="lazy" alt="第 1 題 步驟 2（放大）"></button><figcaption>放大</figcaption></figure><figure><button type="button" class="pic" aria-label="放大：第 1 題 步驟 2（全畫面）"><img src="img/01-2.webp" width="1440" height="772" loading="lazy" alt="第 1 題 步驟 2（全畫面）"></button><figcaption>在畫面上的位置</figcaption></figure></div></li><li><div class="st"><span class="sn">3</span><p>跳出提示視窗：改完要<b>儲存</b>，主圖才會更新。按<b>確定</b>。</p><button type="button" class="seek" data-v="v01" data-t="14.74" aria-label="從 0:14 播放影片">▶ 影片 0:14</button></div><div class="sh z"><figure><button type="button" class="pic" aria-label="放大：第 1 題 步驟 3（放大）"><img src="img/01-3z.webp" width="960" height="540" loading="lazy" alt="第 1 題 步驟 3（放大）"></button><figcaption>放大</figcaption></figure><figure><button type="button" class="pic" aria-label="放大：第 1 題 步驟 3（全畫面）"><img src="img/01-3.webp" width="1440" height="772" loading="lazy" alt="第 1 題 步驟 3（全畫面）"></button><figcaption>在畫面上的位置</figcaption></figure></div></li><li><div class="st"><span class="sn">4</span><p>會打開另一個 <b>PSB 檔</b>。把原本的圖層<b>眼睛關掉</b>，留下透明背景。</p><button type="button" class="seek" data-v="v01" data-t="23.13" aria-label="從 0:23 播放影片">▶ 影片 0:23</button></div><div class="sh z"><figure><button type="button" class="pic" aria-label="放大：第 1 題 步驟 4（放大）"><img src="img/01-4z.webp" width="960" height="540" loading="lazy" alt="第 1 題 步驟 4（放大）"></button><figcaption>放大</figcaption></figure><figure><button type="button" class="pic" aria-label="放大：第 1 題 步驟 4（全畫面）"><img src="img/01-4.webp" width="1440" height="772" loading="lazy" alt="第 1 題 步驟 4（全畫面）"></button><figcaption>在畫面上的位置</figcaption></figure></div></li><li><div class="st"><span class="sn">5</span><p>到 Illustrator <b>選取整個設計</b>，按 <b>Ctrl + C</b> 複製。</p><button type="button" class="seek" data-v="v01" data-t="31.48" aria-label="從 0:31 播放影片">▶ 影片 0:31</button></div><div class="sh z"><figure><button type="button" class="pic" aria-label="放大：第 1 題 步驟 5（放大）"><img src="img/01-5z.webp" width="960" height="540" loading="lazy" alt="第 1 題 步驟 5（放大）"></button><figcaption>放大</figcaption></figure><figure><button type="button" class="pic" aria-label="放大：第 1 題 步驟 5（全畫面）"><img src="img/01-5.webp" width="1440" height="772" loading="lazy" alt="第 1 題 步驟 5（全畫面）"></button><figcaption>在畫面上的位置</figcaption></figure></div></li><li><div class="st"><span class="sn">6</span><p>回到 Photoshop 按 <b>Ctrl + V</b>，選<b>智慧型物件</b>，按<b>確定</b>。</p><button type="button" class="seek" data-v="v01" data-t="38.98" aria-label="從 0:38 播放影片">▶ 影片 0:38</button></div><p class="warn">不要選「像素」。智慧型物件之後再放大縮小都不會模糊。</p><div class="sh z"><figure><button type="button" class="pic" aria-label="放大：第 1 題 步驟 6（放大）"><img src="img/01-6z.webp" width="960" height="540" loading="lazy" alt="第 1 題 步驟 6（放大）"></button><figcaption>放大</figcaption></figure><figure><button type="button" class="pic" aria-label="放大：第 1 題 步驟 6（全畫面）"><img src="img/01-6.webp" width="1440" height="772" loading="lazy" alt="第 1 題 步驟 6（全畫面）"></button><figcaption>在畫面上的位置</figcaption></figure></div></li><li><div class="st"><span class="sn">7</span><p>拖曳角落的控制點<b>放大</b>，再移到正中間。</p><button type="button" class="seek" data-v="v01" data-t="46.98" aria-label="從 0:46 播放影片">▶ 影片 0:46</button></div><div class="sh z"><figure><button type="button" class="pic" aria-label="放大：第 1 題 步驟 7（放大）"><img src="img/01-7z.webp" width="960" height="540" loading="lazy" alt="第 1 題 步驟 7（放大）"></button><figcaption>放大</figcaption></figure><figure><button type="button" class="pic" aria-label="放大：第 1 題 步驟 7（全畫面）"><img src="img/01-7.webp" width="1440" height="772" loading="lazy" alt="第 1 題 步驟 7（全畫面）"></button><figcaption>在畫面上的位置</figcaption></figure></div></li><li><div class="st"><span class="sn">8</span><p>按上方的 <b>✓</b>（或按 Enter）完成變形。</p><button type="button" class="seek" data-v="v01" data-t="59.98" aria-label="從 0:59 播放影片">▶ 影片 0:59</button></div><p class="warn">沒有打勾，就不能存檔、也不能做別的動作。</p><div class="sh z"><figure><button type="button" class="pic" aria-label="放大：第 1 題 步驟 8（放大）"><img src="img/01-8z.webp" width="960" height="540" loading="lazy" alt="第 1 題 步驟 8（放大）"></button><figcaption>放大</figcaption></figure><figure><button type="button" class="pic" aria-label="放大：第 1 題 步驟 8（全畫面）"><img src="img/01-8.webp" width="1440" height="772" loading="lazy" alt="第 1 題 步驟 8（全畫面）"></button><figcaption>在畫面上的位置</figcaption></figure></div></li><li><div class="st"><span class="sn">9</span><p>執行〔檔案 › <b>儲存檔案</b>〕（Ctrl + S），等它更新完。</p><button type="button" class="seek" data-v="v01" data-t="64.20" aria-label="從 1:04 播放影片">▶ 影片 1:04</button></div><p class="warn">是存這個 PSB 檔，不是存主圖。</p><div class="sh z"><figure><button type="button" class="pic" aria-label="放大：第 1 題 步驟 9（放大）"><img src="img/01-9z.webp" width="960" height="540" loading="lazy" alt="第 1 題 步驟 9（放大）"></button><figcaption>放大</figcaption></figure><figure><button type="button" class="pic" aria-label="放大：第 1 題 步驟 9（全畫面）"><img src="img/01-9.webp" width="1440" height="772" loading="lazy" alt="第 1 題 步驟 9（全畫面）"></button><figcaption>在畫面上的位置</figcaption></figure></div></li><li><div class="st"><span class="sn">10</span><p>點回<b>主圖的分頁</b>，杯子上的圖案已經換好了。</p><button type="button" class="seek" data-v="v01" data-t="75.70" aria-label="從 1:15 播放影片">▶ 影片 1:15</button></div><div class="sh z"><figure><button type="button" class="pic" aria-label="放大：第 1 題 步驟 10（放大）"><img src="img/01-10z.webp" width="960" height="540" loading="lazy" alt="第 1 題 步驟 10（放大）"></button><figcaption>放大</figcaption></figure><figure><button type="button" class="pic" aria-label="放大：第 1 題 步驟 10（全畫面）"><img src="img/01-10.webp" width="1440" height="772" loading="lazy" alt="第 1 題 步驟 10（全畫面）"></button><figcaption>在畫面上的位置</figcaption></figure></div></li><li><div class="st"><span class="sn">11</span><p>最後執行〔檔案 › 轉存 › <b>轉存為</b>〕，存成 JPG 或 PNG。</p><button type="button" class="seek" data-v="v01" data-t="81.33" aria-label="從 1:21 播放影片">▶ 影片 1:21</button></div><div class="sh z"><figure><button type="button" class="pic" aria-label="放大：第 1 題 步驟 11（放大）"><img src="img/01-11z.webp" width="960" height="540" loading="lazy" alt="第 1 題 步驟 11（放大）"></button><figcaption>放大</figcaption></figure><figure><button type="button" class="pic" aria-label="放大：第 1 題 步驟 11（全畫面）"><img src="img/01-11.webp" width="1440" height="772" loading="lazy" alt="第 1 題 步驟 11（全畫面）"></button><figcaption>在畫面上的位置</figcaption></figure></div></li></ol></section><section><h3>示範影片（有語音講解）</h3><div class="vid"><video id="v01" controls playsinline preload="none" poster="img/v01.webp" width="1920" height="1080" aria-label="第 1 題示範影片"><source src="video/01.mp4" type="video/mp4"></video></div></section><section class="tip"><h3>容易錯的地方</h3><ul><li><b>一定要存檔</b>：PSB 檔沒有按儲存，主圖的杯子就不會更新。</li><li>貼上時選<b>智慧型物件</b>，放大縮小才不會失真。</li><li>貼上後要先按 <b>✓</b>，才能繼續做別的動作。</li><li>想再換一張圖，重新點兩下同一個縮圖就可以。</li></ul></section><nav class="pn" aria-label="上一題與下一題"><span></span><a class="nx" href="#p2"><small>下一題</small>2．線條露出人物前：文字穿過人物</a></nav></article>
+<article class="pq" id="p2" hidden><header class="card"><h2><span class="no">2</span>線條露出人物前：文字穿過人物</h2><p class="q">文字放在人物後面，再做一層只有外框線的文字蓋在人物前面，看起來就像文字穿過人物。</p></header><section><h3>操作步驟</h3><ol class="steps"><li><div class="st"><span class="sn">1</span><p>先準備好三個圖層：<b>去背的人物</b>在上面，<b>文字</b>在中間，背景在最下面。</p><button type="button" class="seek" data-v="v02" data-t="0.00" aria-label="從 0:00 播放影片">▶ 影片 0:00</button></div><div class="sh z"><figure><button type="button" class="pic" aria-label="放大：第 2 題 步驟 1（放大）"><img src="img/02-1z.webp" width="960" height="540" loading="lazy" alt="第 2 題 步驟 1（放大）"></button><figcaption>放大</figcaption></figure><figure><button type="button" class="pic" aria-label="放大：第 2 題 步驟 1（全畫面）"><img src="img/02-1.webp" width="1440" height="772" loading="lazy" alt="第 2 題 步驟 1（全畫面）"></button><figcaption>在畫面上的位置</figcaption></figure></div></li><li><div class="st"><span class="sn">2</span><p>把文字圖層<b>拖到面板下方的〔新增圖層〕圖示</b>上，就會複製一份。</p><button type="button" class="seek" data-v="v02" data-t="9.12" aria-label="從 0:09 播放影片">▶ 影片 0:09</button></div><div class="sh z"><figure><button type="button" class="pic" aria-label="放大：第 2 題 步驟 2（放大）"><img src="img/02-2z.webp" width="960" height="540" loading="lazy" alt="第 2 題 步驟 2（放大）"></button><figcaption>放大</figcaption></figure><figure><button type="button" class="pic" aria-label="放大：第 2 題 步驟 2（全畫面）"><img src="img/02-2.webp" width="1440" height="772" loading="lazy" alt="第 2 題 步驟 2（全畫面）"></button><figcaption>在畫面上的位置</figcaption></figure></div></li><li><div class="st"><span class="sn">3</span><p>把「拷貝」的文字圖層<b>拖到最上面</b>，蓋在人物前面。</p><button type="button" class="seek" data-v="v02" data-t="16.38" aria-label="從 0:16 播放影片">▶ 影片 0:16</button></div><div class="sh z"><figure><button type="button" class="pic" aria-label="放大：第 2 題 步驟 3（放大）"><img src="img/02-3z.webp" width="960" height="540" loading="lazy" alt="第 2 題 步驟 3（放大）"></button><figcaption>放大</figcaption></figure><figure><button type="button" class="pic" aria-label="放大：第 2 題 步驟 3（全畫面）"><img src="img/02-3.webp" width="1440" height="772" loading="lazy" alt="第 2 題 步驟 3（全畫面）"></button><figcaption>在畫面上的位置</figcaption></figure></div></li><li><div class="st"><span class="sn">4</span><p>按圖層面板下方的 <b>fx</b>，選<b>筆畫</b>。</p><button type="button" class="seek" data-v="v02" data-t="22.98" aria-label="從 0:22 播放影片">▶ 影片 0:22</button></div><div class="sh z"><figure><button type="button" class="pic" aria-label="放大：第 2 題 步驟 4（放大）"><img src="img/02-4z.webp" width="960" height="540" loading="lazy" alt="第 2 題 步驟 4（放大）"></button><figcaption>放大</figcaption></figure><figure><button type="button" class="pic" aria-label="放大：第 2 題 步驟 4（全畫面）"><img src="img/02-4.webp" width="1440" height="772" loading="lazy" alt="第 2 題 步驟 4（全畫面）"></button><figcaption>在畫面上的位置</figcaption></figure></div></li><li><div class="st"><span class="sn">5</span><p>調整筆畫的<b>尺寸</b>，顏色選<b>白色</b>。</p><button type="button" class="seek" data-v="v02" data-t="28.08" aria-label="從 0:28 播放影片">▶ 影片 0:28</button></div><div class="sh z"><figure><button type="button" class="pic" aria-label="放大：第 2 題 步驟 5（放大）"><img src="img/02-5z.webp" width="960" height="540" loading="lazy" alt="第 2 題 步驟 5（放大）"></button><figcaption>放大</figcaption></figure><figure><button type="button" class="pic" aria-label="放大：第 2 題 步驟 5（全畫面）"><img src="img/02-5.webp" width="1440" height="772" loading="lazy" alt="第 2 題 步驟 5（全畫面）"></button><figcaption>在畫面上的位置</figcaption></figure></div></li><li><div class="st"><span class="sn">6</span><p>點左邊清單最上面的<b>混合選項</b>。</p><button type="button" class="seek" data-v="v02" data-t="37.08" aria-label="從 0:37 播放影片">▶ 影片 0:37</button></div><div class="sh z"><figure><button type="button" class="pic" aria-label="放大：第 2 題 步驟 6（放大）"><img src="img/02-6z.webp" width="960" height="540" loading="lazy" alt="第 2 題 步驟 6（放大）"></button><figcaption>放大</figcaption></figure><figure><button type="button" class="pic" aria-label="放大：第 2 題 步驟 6（全畫面）"><img src="img/02-6.webp" width="1440" height="772" loading="lazy" alt="第 2 題 步驟 6（全畫面）"></button><figcaption>在畫面上的位置</figcaption></figure></div></li><li><div class="st"><span class="sn">7</span><p>把<b>填滿不透明</b>降到 <b>0</b>。文字本身變透明，只留下筆畫。</p><button type="button" class="seek" data-v="v02" data-t="41.43" aria-label="從 0:41 播放影片">▶ 影片 0:41</button></div><p class="warn">要降「填滿不透明」，不是「不透明」。降錯的話，連筆畫都會消失。</p><div class="sh z"><figure><button type="button" class="pic" aria-label="放大：第 2 題 步驟 7（放大）"><img src="img/02-7z.webp" width="960" height="540" loading="lazy" alt="第 2 題 步驟 7（放大）"></button><figcaption>放大</figcaption></figure><figure><button type="button" class="pic" aria-label="放大：第 2 題 步驟 7（全畫面）"><img src="img/02-7.webp" width="1440" height="772" loading="lazy" alt="第 2 題 步驟 7（全畫面）"></button><figcaption>在畫面上的位置</figcaption></figure></div></li><li><div class="st"><span class="sn">8</span><p>按<b>確定</b>，線條就露出在人物前面了。</p><button type="button" class="seek" data-v="v02" data-t="48.80" aria-label="從 0:48 播放影片">▶ 影片 0:48</button></div><div class="sh z"><figure><button type="button" class="pic" aria-label="放大：第 2 題 步驟 8（放大）"><img src="img/02-8z.webp" width="960" height="540" loading="lazy" alt="第 2 題 步驟 8（放大）"></button><figcaption>放大</figcaption></figure><figure><button type="button" class="pic" aria-label="放大：第 2 題 步驟 8（全畫面）"><img src="img/02-8.webp" width="1440" height="772" loading="lazy" alt="第 2 題 步驟 8（全畫面）"></button><figcaption>在畫面上的位置</figcaption></figure></div></li><li><div class="st"><span class="sn">9</span><p>兩層文字要一起移動：按住 <b>Ctrl</b>，把兩個文字圖層都選起來。</p><button type="button" class="seek" data-v="v02" data-t="53.85" aria-label="從 0:53 播放影片">▶ 影片 0:53</button></div><div class="sh z"><figure><button type="button" class="pic" aria-label="放大：第 2 題 步驟 9（放大）"><img src="img/02-9z.webp" width="960" height="540" loading="lazy" alt="第 2 題 步驟 9（放大）"></button><figcaption>放大</figcaption></figure><figure><button type="button" class="pic" aria-label="放大：第 2 題 步驟 9（全畫面）"><img src="img/02-9.webp" width="1440" height="772" loading="lazy" alt="第 2 題 步驟 9（全畫面）"></button><figcaption>在畫面上的位置</figcaption></figure></div></li><li><div class="st"><span class="sn">10</span><p>打開圖層面板右上角的選單，選<b>連結圖層</b>。兩層右邊會出現鎖鏈圖示。</p><button type="button" class="seek" data-v="v02" data-t="62.56" aria-label="從 1:02 播放影片">▶ 影片 1:02</button></div><div class="sh z"><figure><button type="button" class="pic" aria-label="放大：第 2 題 步驟 10（放大）"><img src="img/02-10z.webp" width="960" height="540" loading="lazy" alt="第 2 題 步驟 10（放大）"></button><figcaption>放大</figcaption></figure><figure><button type="button" class="pic" aria-label="放大：第 2 題 步驟 10（全畫面）"><img src="img/02-10.webp" width="1440" height="772" loading="lazy" alt="第 2 題 步驟 10（全畫面）"></button><figcaption>在畫面上的位置</figcaption></figure></div></li><li><div class="st"><span class="sn">11</span><p>用<b>移動工具</b>（V）拖曳，兩層文字就會一起動，不會錯開。</p><button type="button" class="seek" data-v="v02" data-t="72.05" aria-label="從 1:12 播放影片">▶ 影片 1:12</button></div><div class="sh"><figure><button type="button" class="pic" aria-label="放大：第 2 題 步驟 11"><img src="img/02-11.webp" width="1440" height="772" loading="lazy" alt="第 2 題 步驟 11"></button></figure></div></li></ol></section><section><h3>示範影片（有語音講解）</h3><div class="vid"><video id="v02" controls playsinline preload="none" poster="img/v02.webp" width="1920" height="1080" aria-label="第 2 題示範影片"><source src="video/02.mp4" type="video/mp4"></video></div></section><section class="tip"><h3>容易錯的地方</h3><ul><li>要降的是<b>填滿</b>，不是不透明度。填滿只影響文字本身，筆畫會留下來。</li><li>人物一定要<b>先去背</b>，文字才能夾在人物和背景中間。</li><li>記得把兩層文字<b>連結</b>，不然一移動就會錯開。</li></ul></section><nav class="pn" aria-label="上一題與下一題"><a href="#p1"><small>上一題</small>1．替換圖片：把自己的設計放到杯子上</a><span></span></nav></article>
+</main>
+</div>
+<dialog id="lb" aria-label="放大圖片"><img alt=""><button type="button">關閉</button></dialog>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let last=1;const max=2;
+function route(){
+  const m=/^#p(\d+)$/.exec(location.hash);
+  let n=m?+m[1]:last; if(!document.getElementById('p'+n)) n=1; last=n;
+  $$('video').forEach(v=>v.pause());
+  $$('.pq').forEach(a=>a.hidden=a.id!=='p'+n); scrollTo(0,0);
+  $$('.side a').forEach(a=>a.classList.toggle('cur',a.hash==='#p'+n));
+}
+addEventListener('hashchange',route); route();
+const lb=$('#lb');
+document.addEventListener('click',e=>{
+  const p=e.target.closest('.pic'); if(p){const i=p.querySelector('img'),o=lb.querySelector('img'); o.src=i.src; o.alt=i.alt; lb.showModal(); return;}
+  const s=e.target.closest('.seek'); if(s){const v=document.getElementById(s.dataset.v),t=+s.dataset.t;
+    const go=()=>{v.currentTime=t; v.play().catch(()=>{});};
+    $$('video').forEach(x=>x!==v&&x.pause());
+    if(v.readyState>0) go(); else {v.addEventListener('loadedmetadata',go,{once:true}); v.preload='auto'; v.load();}
+    v.scrollIntoView({block:'center'});
+  }
+});
+lb.addEventListener('click',()=>lb.close());
+</script>
+</body>
+</html>
